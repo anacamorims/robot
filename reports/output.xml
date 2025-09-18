@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.7 on win32)" generated="2025-09-18T13:36:20.498106" rpa="false" schemaversion="5">
+<suite id="s1" name="Base" source="C:\Users\ana_c\OneDrive\Documentos\robot\base.robot">
+<test id="s1-t1" name="Cenario: POST Realizar Login 200" line="30">
+<kw name="Criar Sessao" owner="usuarios_keywords">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-09-18T13:36:20.655221" level="INFO">Creating Session using : alias=Serverest, url=https://serverest.dev, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>Serverest</arg>
+<arg>https://serverest.dev</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-09-18T13:36:20.655076" elapsed="0.000348"/>
+</kw>
+<status status="PASS" start="2025-09-18T13:36:20.654559" elapsed="0.000960"/>
+</kw>
+<kw name="POST Endpoint /login" owner="login_keywords">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-09-18T13:36:20.656460" level="INFO">&amp;{payload} = { email = fulano@qa.com | password = teste }</msg>
+<var>&amp;{payload}</var>
+<arg>email = ${email_para_login}</arg>
+<arg>password = ${password_para_login}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-09-18T13:36:20.656043" elapsed="0.000453"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-09-18T13:36:21.162032" level="INFO">POST Request : url=https://serverest.dev/login 
+ path_url=/login 
+ headers={'User-Agent': 'python-requests/2.32.5', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2025-09-18T13:36:21.162372" level="INFO">POST Response : url=https://serverest.dev/login 
+ status=400, reason=Bad Request 
+ headers={'access-control-allow-origin': '*', 'x-dns-prefetch-control': 'off', 'x-frame-options': 'SAMEORIGIN', 'strict-transport-security': 'max-age=15552000; includeSubDomains', 'x-download-options': 'noopen', 'x-content-type-options': 'nosniff', 'x-xss-protection': '1; mode=block', 'content-type': 'application/json; charset=utf-8', 'x-cloud-trace-context': 'cb5e7590fe0212bbd90c849667c77a40;o=1', 'date': 'Thu, 18 Sep 2025 17:36:29 GMT', 'server': 'Google Frontend', 'Content-Length': '84'} 
+ body={
+    "email": "email é obrigatório",
+    "password": "password é obrigatório"
+} 
+ </msg>
+<msg time="2025-09-18T13:36:21.162663" level="INFO">C:\Users\ana_c\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py:1097: InsecureRequestWarning: Unverified HTTPS request is being made to host 'serverest.dev'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2025-09-18T13:36:21.163622" level="FAIL">HTTPError: 400 Client Error: Bad Request for url: https://serverest.dev/login</msg>
+<var>${response}</var>
+<arg>serverest</arg>
+<arg>/login</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-09-18T13:36:20.656615" elapsed="0.537538">HTTPError: 400 Client Error: Bad Request for url: https://serverest.dev/login</status>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Response: ${response.content}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2025-09-18T13:36:21.194344" elapsed="0.000028"/>
+</kw>
+<kw name="Set Global Variable ${response}">
+<status status="NOT RUN" start="2025-09-18T13:36:21.194665" elapsed="0.000035"/>
+</kw>
+<status status="FAIL" start="2025-09-18T13:36:20.655798" elapsed="0.539027">HTTPError: 400 Client Error: Bad Request for url: https://serverest.dev/login</status>
+</kw>
+<kw name="Validar Status Code &quot;200&quot;" owner="usuarios_keywords" source_name="Validar Status Code &quot;${statuscode}&quot;">
+<status status="NOT RUN" start="2025-09-18T13:36:21.195303" elapsed="0.000036"/>
+</kw>
+<tag>POSTLOGIN</tag>
+<status status="FAIL" start="2025-09-18T13:36:20.653698" elapsed="0.542031">HTTPError: 400 Client Error: Bad Request for url: https://serverest.dev/login</status>
+</test>
+<status status="FAIL" start="2025-09-18T13:36:20.500325" elapsed="0.696992"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="1" skip="0">POSTLOGIN</stat>
+</tag>
+<suite>
+<stat name="Base" id="s1" pass="0" fail="1" skip="0">Base</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
